@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Configuracoes{% endblock %}
+{% block breadcrumb %}Configuracoes{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRACAO</p><h1>Configuracoes</h1><p class="muted">Gerencie as tarifas horarias usadas nos calculos do estacionamento.</p></div></div>
+<div class="form-layout">
+  <section class="panel form-panel"><div class="panel-heading"><div><h2>Tarifas por tipo</h2><p>Os novos valores serao usados nas proximas saidas.</p></div><span class="step-icon">＄</span></div>
+    <form id="rates-form" class="form-stack">
+      <label for="rate-car">Tarifa de carro <span class="label-unit">por hora</span></label><div class="currency-input"><span>R$</span><input id="rate-car" type="number" min="0.01" step="0.01" required></div>
+      <label for="rate-moto">Tarifa de moto <span class="label-unit">por hora</span></label><div class="currency-input"><span>R$</span><input id="rate-moto" type="number" min="0.01" step="0.01" required></div>
+      <div class="form-note"><span>ⓘ</span><p>Informe valores maiores que zero. A cobranca considera hora iniciada, com minimo de uma hora.</p></div>
+      <button class="button button-primary button-wide" type="submit">Salvar tarifas <span>→</span></button>
+    </form>
+  </section>
+  <aside class="panel info-panel"><div class="info-emblem">✓</div><p class="eyebrow">CONFIGURACAO PERSISTENTE</p><h2>Valores centralizados.</h2><p>As tarifas sao armazenadas no SQLite. Alteracoes nao modificam os valores ja cobrados em movimentacoes concluidas.</p><div class="rate-mini"><span>Capacidade</span><strong>20 <small>vagas</small></strong></div><a class="text-link" href="/historico">Consultar movimentacoes →</a></aside>
+</div>
+{% endblock %}

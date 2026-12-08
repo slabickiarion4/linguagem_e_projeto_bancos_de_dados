@@ -1,0 +1,111 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor White
+  ArrowColor #34495E
+  BorderColor #34495E
+}
+
+abstract class Veiculo {
+  - _placa: str
+  - _horario_entrada: datetime
+  - _vaga: int
+  - _tarifa_hora: float
+  - _PADRAO_PLACA: Pattern
+  + __init__(placa: str, horario_entrada: datetime, vaga: int, tarifa_hora: float): None
+  + validar_placa(placa: str): str
+  + placa: str
+  + horario_entrada: datetime
+  + vaga: int
+  + tarifa_hora: float
+  {abstract} + tipo: str
+  {abstract} + calcular_valor(horario_saida: datetime, tarifa_hora: float | None): float
+}
+
+class Carro {
+  + __init__(placa: str, horario_entrada: datetime, vaga: int, tarifa_hora: float): None
+  + tipo: str
+  + calcular_valor(horario_saida: datetime, tarifa_hora: float | None): float
+}
+
+class Moto {
+  + __init__(placa: str, horario_entrada: datetime, vaga: int, tarifa_hora: float): None
+  + tipo: str
+  + calcular_valor(horario_saida: datetime, tarifa_hora: float | None): float
+}
+
+class Vaga {
+  - _numero: int
+  - _veiculo: Veiculo | None
+  + __init__(numero: int): None
+  + numero: int
+  + ocupada: bool
+  + veiculo: Veiculo | None
+  + disponivel(): bool
+  + ocupar(veiculo: Veiculo): None
+  + liberar(): Veiculo
+}
+
+class Registro {
+  + __init__(id: int, placa: str, tipo: str, horario_entrada: datetime, horario_saida: datetime | None, vaga: int, duracao_segundos: int | None, valor: float | None, placa_saida: str | None): None
+  + id: int
+  + placa: str
+  + placa_saida: str | None
+  + tipo: str
+  + horario_entrada: datetime
+  + horario_saida: datetime | None
+  + vaga: int
+  + duracao_segundos: int | None
+  + valor: float | None
+  + tempo_permanencia: timedelta | None
+}
+
+class Estacionamento {
+  - _banco: BancoDados
+  - _lock: RLock
+  - _vagas: dict[int, Vaga]
+  - _veiculos: dict[str, Veiculo]
+  - _tarifas: dict[str, float]
+  + __init__(banco: BancoDados | None): None
+  - _carregar_estado(): None
+  + registrar_entrada(placa: str, tipo: str, horario_entrada: datetime | None): Veiculo
+  + previsualizar_saida(placa: str, horario_saida: datetime | None): dict[str, object]
+  + registrar_saida(placa: str, horario_saida: datetime | None): Registro
+  + consultar_vagas(): list[Vaga]
+  + consultar_veiculos(): list[Veiculo]
+  + buscar_veiculo(placa: str): Veiculo | None
+  + consultar_historico(): list[Registro]
+  + alterar_placa(placa_atual: str, placa_nova: str): Veiculo
+  + configurar_tarifas(tarifa_carro: float, tarifa_moto: float): None
+  + consultar_tarifas(): dict[str, float]
+  + relatorio_financeiro(data: str | None): dict[str, int | float]
+  + capacidade: int
+}
+
+class BancoDados {
+  + caminho: Path
+  + __init__(caminho: str | Path): None
+  - _conectar(): Iterator[sqlite3.Connection]
+  + inicializar(): None
+  + obter_vagas(): list[dict[str, int]]
+  + obter_veiculos_estacionados(): list[dict[str, object]]
+  + buscar_veiculo(placa: str): dict[str, object] | None
+  + registrar_entrada(placa: str, tipo: str, horario_entrada: datetime): tuple[int, int]
+  + registrar_saida(placa: str, horario_saida: datetime, valor: float): dict[str, object]
+  + alterar_placa(placa_atual: str, placa_nova: str): None
+  + obter_tarifas(): dict[str, float]
+  + salvar_tarifas(tarifas: dict[str, float]): None
+  + consultar_historico(): list[Registro]
+  + obter_relatorio(data: str | None): dict[str, int | float]
+}
+
+Veiculo <|-- Carro
+Veiculo <|-- Moto
+Estacionamento "1" *-- "20" Vaga : administra
+Estacionamento "1" o-- "0..20" Veiculo : controla
+Vaga "1" o-- "0..1" Veiculo : ocupa
+Estacionamento ..> BancoDados : persiste
+BancoDados ..> Registro : cria e consulta
+Registro "0..*" --> "1" Vaga : identifica
+Registro "0..*" --> "1" Veiculo : historico do tipo
+@enduml

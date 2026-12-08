@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Visao geral{% endblock %}
+{% block breadcrumb %}Visao geral{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">PAINEL DE CONTROLE</p><h1>Bom dia, equipe <span class="heading-spark">✦</span></h1><p class="muted">Acompanhe a operacao do estacionamento em tempo real.</p></div>
+  <a class="button button-primary" href="/entrada"><span>＋</span> Nova entrada</a>
+</div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span>Total de vagas</span><span class="stat-icon blue">▦</span></div><strong id="dash-capacity">—</strong><small>Capacidade do estacionamento</small><div class="stat-track"><span style="width:100%"></span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Vagas ocupadas</span><span class="stat-icon orange">↗</span></div><strong id="dash-occupied">—</strong><small id="dash-rate">Ocupacao atual</small><div class="stat-track orange-track"><span id="dash-occupancy-bar"></span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Vagas disponiveis</span><span class="stat-icon green">✓</span></div><strong id="dash-available">—</strong><small>Prontas para receber veiculos</small><div class="stat-track green-track"><span id="dash-available-bar"></span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Faturamento hoje</span><span class="stat-icon purple">＄</span></div><strong id="dash-revenue">—</strong><small>Saidas concluidas hoje</small><div class="stat-foot"><span class="status-pill">Atualizado agora</span></div></article>
+</div>
+<div class="section-grid">
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Ocupacao do estacionamento</h2><p>Resumo dos veiculos que estao no local.</p></div><a class="text-link" href="/vagas">Ver mapa <span>→</span></a></div>
+    <div class="vehicle-summary"><div class="summary-icon car-icon">▰</div><div><strong>Carros estacionados</strong><small>Veiculos de passeio</small></div><b id="dash-cars">—</b></div>
+    <div class="vehicle-summary"><div class="summary-icon moto-icon">◒</div><div><strong>Motos estacionadas</strong><small>Motocicletas</small></div><b id="dash-motos">—</b></div>
+    <div class="panel-callout"><span class="callout-check">✓</span><span>Seu estacionamento esta pronto para operar.</span></div>
+  </section>
+  <section class="panel quick-panel">
+    <div class="panel-heading"><div><h2>Acesso rapido</h2><p>Acoes frequentes da operacao.</p></div></div>
+    <a class="quick-link" href="/entrada"><span class="quick-icon green">↙</span><span><strong>Registrar entrada</strong><small>Inicie uma nova permanencia</small></span><b>→</b></a>
+    <a class="quick-link" href="/saida"><span class="quick-icon blue">↗</span><span><strong>Registrar saida</strong><small>Finalize uma permanencia</small></span><b>→</b></a>
+    <a class="quick-link" href="/historico"><span class="quick-icon purple">◷</span><span><strong>Ver movimentacoes</strong><small>Consulte o historico completo</small></span><b>→</b></a>
+  </section>
+</div>
+<section class="panel occupancy-panel">
+  <div class="panel-heading"><div><h2>Mapa de vagas</h2><p>Visao rapida da ocupacao atual.</p></div><div class="legend"><span><i class="legend-free"></i> Livre</span><span><i class="legend-busy"></i> Ocupada</span></div></div>
+  <div id="dashboard-spaces" class="space-grid compact-grid"><div class="loading">Carregando vagas...</div></div>
+</section>
+{% endblock %}

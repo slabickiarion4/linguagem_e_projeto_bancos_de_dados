@@ -5,13 +5,13 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: rgb(160, 132, 99);
+  background-color: rgb(220, 221, 224);
   color: rgb(0, 0, 0);
 }
 
 head {
   background-color: brown;
-  color: mediumseagreen;
+  color: rgb(212, 138, 88);
   padding: 24px;
   text-align: center;
 }
@@ -93,7 +93,7 @@ button + button {
 }
 
 header {
-  background-color: rgb(71, 107, 68);
+  background-color: rgb(186, 207, 184);
   color: rgb(0, 0, 0);
   padding: 10px;
   text-align: center;
@@ -102,7 +102,7 @@ header {
 button {
   border: 0;
   background-color: rgb(139, 60, 60);
-  color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
   font-weight: bold;
   cursor: pointer;
 }
@@ -127,5 +127,5 @@ button:hover {
 }
 
 .sucesso {
-  color: #18864b;
+  color: #8cc7a8;
 }

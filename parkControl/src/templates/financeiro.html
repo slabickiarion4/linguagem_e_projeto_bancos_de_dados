@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Financeiro{% endblock %}
+{% block breadcrumb %}Financeiro{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ACOMPANHAMENTO DE RECEITAS</p><h1>Relatorio financeiro</h1><p class="muted">Valores apurados a partir das movimentacoes persistidas no sistema.</p></div><label class="date-picker">Data do relatorio <input id="report-date" type="date"></label></div>
+<div class="stats-grid finance-stats">
+  <article class="stat-card"><div class="stat-top"><span>Faturamento total</span><span class="stat-icon blue">＄</span></div><strong id="report-total">—</strong><small>Saidas concluidas</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Faturamento do dia</span><span class="stat-icon green">↗</span></div><strong id="report-day">—</strong><small id="report-day-label">Na data selecionada</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Saidas no dia</span><span class="stat-icon orange">◷</span></div><strong id="report-count">—</strong><small>Movimentacoes concluidas</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Ocupacao atual</span><span class="stat-icon purple">▦</span></div><strong id="report-occupancy">—</strong><small>Das 20 vagas</small></article>
+</div>
+<section class="panel"><div class="panel-heading"><div><h2>Faturamento por tipo</h2><p>Separacao das receitas de acordo com o veiculo.</p></div></div><div class="revenue-grid"><article class="revenue-card"><span class="revenue-mark car-icon">▰</span><div><small>Carros — total</small><strong id="report-cars-total">—</strong><small id="report-cars-day">Hoje: —</small></div></article><article class="revenue-card"><span class="revenue-mark moto-icon">◒</span><div><small>Motos — total</small><strong id="report-motos-total">—</strong><small id="report-motos-day">Hoje: —</small></div></article></div></section>
+{% endblock %}

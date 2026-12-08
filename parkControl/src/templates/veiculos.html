@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Veiculos{% endblock %}
+{% block breadcrumb %}Veiculos estacionados{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CONTROLE DE PERMANENCIAS</p><h1>Veiculos estacionados</h1><p class="muted">Pesquise, consulte detalhes e atualize a placa de um veiculo.</p></div><a class="button button-primary" href="/entrada">＋ Nova entrada</a></div>
+<section class="panel table-panel"><div class="table-toolbar"><div><h2>Veiculos ativos</h2><p id="vehicles-count">Carregando...</p></div><form id="vehicle-search" class="inline-search"><input id="vehicle-query" placeholder="Pesquisar placa..." maxlength="8" aria-label="Pesquisar por placa"><button type="submit" class="button button-secondary">Pesquisar</button></form></div><div class="table-wrap"><table><thead><tr><th>PLACA</th><th>TIPO</th><th>VAGA</th><th>DATA DE ENTRADA</th><th>HORA</th><th>ACOES</th></tr></thead><tbody id="vehicles-body"><tr><td colspan="6" class="empty-cell">Carregando veiculos...</td></tr></tbody></table></div></section>
+{% endblock %}

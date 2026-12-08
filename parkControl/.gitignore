@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+parkcontrol.db
+parkcontrol.db-shm
+parkcontrol.db-wal

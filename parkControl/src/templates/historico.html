@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Historico{% endblock %}
+{% block breadcrumb %}Historico{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">REGISTROS DO SISTEMA</p><h1>Historico de movimentacoes</h1><p class="muted">Entradas e saidas permanecem registradas para consulta.</p></div></div>
+<section class="panel table-panel"><div class="table-toolbar"><div><h2>Todas as movimentacoes</h2><p id="history-count">Carregando...</p></div><div class="history-filter"><span class="status-pill">Atualizado em tempo real</span></div></div><div class="table-wrap"><table><thead><tr><th>PLACA</th><th>TIPO</th><th>VAGA</th><th>ENTRADA</th><th>SAIDA</th><th>PERMANENCIA</th><th>VALOR</th></tr></thead><tbody id="history-body"><tr><td colspan="7" class="empty-cell">Carregando historico...</td></tr></tbody></table></div></section>
+{% endblock %}

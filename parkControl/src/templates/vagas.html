@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Mapa de vagas{% endblock %}
+{% block breadcrumb %}Mapa de vagas{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">OCUPACAO</p><h1>Mapa de vagas</h1><p class="muted">Acompanhe a disponibilidade das 20 vagas do estacionamento.</p></div><a class="button button-primary" href="/entrada">＋ Registrar entrada</a></div>
+<section class="panel"><div class="panel-heading"><div><h2>Estacionamento</h2><p id="spaces-summary">Carregando ocupacao...</p></div><div class="legend"><span><i class="legend-free"></i> Livre</span><span><i class="legend-busy"></i> Ocupada</span></div></div><div id="spaces-grid" class="space-grid"><div class="loading">Carregando vagas...</div></div></section>
+{% endblock %}

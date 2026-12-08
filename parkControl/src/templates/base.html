@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>{% block title %}ParkControl{% endblock %} | ParkControl</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/parkcontrol.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body data-page="{{ pagina }}">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('pages.inicio') }}">
+        <span class="brand-mark">P</span>
+        <span><strong>ParkControl</strong><small>GESTAO DE ESTACIONAMENTO</small></span>
+      </a>
+      <p class="nav-caption">MENU PRINCIPAL</p>
+      <nav class="main-nav" aria-label="Menu principal">
+        <a href="/dashboard" class="{% if pagina == 'dashboard' %}active{% endif %}"><span class="nav-icon">⌂</span> Visao geral</a>
+        <a href="/vagas" class="{% if pagina == 'vagas' %}active{% endif %}"><span class="nav-icon">▦</span> Mapa de vagas</a>
+        <a href="/entrada" class="{% if pagina == 'entrada' %}active{% endif %}"><span class="nav-icon">↙</span> Registrar entrada</a>
+        <a href="/saida" class="{% if pagina == 'saida' %}active{% endif %}"><span class="nav-icon">↗</span> Registrar saida</a>
+        <a href="/veiculos" class="{% if pagina == 'veiculos' %}active{% endif %}"><span class="nav-icon">▤</span> Veiculos</a>
+        <a href="/historico" class="{% if pagina == 'historico' %}active{% endif %}"><span class="nav-icon">◷</span> Historico</a>
+        <a href="/financeiro" class="{% if pagina == 'financeiro' %}active{% endif %}"><span class="nav-icon">＄</span> Financeiro</a>
+        <a href="/configuracoes" class="{% if pagina == 'configuracoes' %}active{% endif %}"><span class="nav-icon">⚙</span> Configuracoes</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span><strong>Sistema operacional</strong><small>Dados salvos localmente</small></span>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">P</span><strong>ParkControl</strong></div>
+        <div class="breadcrumb">Estacionamento <span>/</span> {% block breadcrumb %}Visao geral{% endblock %}</div>
+        <div class="topbar-meta"><span class="live-dot"></span> Operacao ativa <span class="avatar">PC</span></div>
+      </header>
+      <section class="page-content">
+        {% block content %}{% endblock %}
+      </section>
+      <footer class="footer">ParkControl <span>•</span> Controle simples, operacao inteligente.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="plate-modal" class="modal-backdrop hidden">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="plate-modal-title">
+      <button id="plate-modal-close" class="modal-close" type="button" aria-label="Fechar">×</button>
+      <p class="eyebrow">DADOS DO VEICULO</p>
+      <h2 id="plate-modal-title">Alterar placa</h2>
+      <p class="muted">O historico original sera preservado.</p>
+      <form id="plate-form" class="form-stack">
+        <label for="plate-current">Placa atual</label>
+        <input id="plate-current" name="placa_atual" readonly>
+        <label for="plate-new">Nova placa</label>
+        <input id="plate-new" name="placa_nova" maxlength="8" placeholder="ABC1D23" autocomplete="off" required>
+        <div class="receipt-actions">
+          <button id="plate-modal-cancel" class="button button-secondary" type="button">Cancelar</button>
+          <button class="button button-primary" type="submit">Salvar placa</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>
